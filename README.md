@@ -2,8 +2,13 @@
 
 **Application Name:** HEADLINE AI — *"Turn Stories Into Headlines."*  
 **Course:** Machine Learning Lab Practicals (MLLP)  
-**Primary Model:** `facebook/bart-large-cnn` (Pretrained Encoder-Decoder Transformer)  
-**Comparative Baseline:** `t5-small` (Google Text-to-Text Transfer Transformer)
+**Group Members:** Saanidhya Sharma (Roll No. `2330397`) & Ritik Raj Singh (Roll No. `2330254`)  
+**Primary Model:** [`facebook/bart-large-cnn`](https://huggingface.co/facebook/bart-large-cnn) (Pretrained Encoder-Decoder Transformer)  
+**Comparative Baseline:** [`t5-small`](https://huggingface.co/google-t5/t5-small) (Google Text-to-Text Transfer Transformer)  
+**Upstream Dataset Reference:** [`abisee/cnn_dailymail`](https://huggingface.co/datasets/abisee/cnn_dailymail)  
+**Project Report (PDF):** [`report/HEADLINE_AI_Project_Report.pdf`](report/HEADLINE_AI_Project_Report.pdf)  
+**Implementation Notebook:** [`notebooks/headline_generation_pipeline.ipynb`](notebooks/headline_generation_pipeline.ipynb)  
+**Sample Inputs & Real Outputs:** [`sample_data/sample_outputs.md`](sample_data/sample_outputs.md)
 
 ---
 
@@ -106,13 +111,26 @@ headline-generator/
 ├── assets/
 │   └── styles.css              # Dark navy + blue/violet gradient CSS theme
 │
+├── docs/
+│   ├── pipeline_diagram.png    # 9-stage NLP & Transformer block diagram
+│   └── rouge_evaluation_chart.png  # ROUGE F1 comparison plot
+│
+├── notebooks/
+│   └── headline_generation_pipeline.ipynb  # Interactive pipeline notebook
+│
+├── report/
+│   └── HEADLINE_AI_Project_Report.pdf      # Formal 8-section MLLP project report
+│
 └── sample_data/
-    └── sample_articles.txt     # Five multi-domain sample news articles for testing
+    ├── sample_articles.txt     # Five multi-domain sample news articles for testing
+    └── sample_outputs.md       # Real generated outputs & ROUGE evaluation tables
 ```
 
 ---
 
 ## 9. NLP Methodology & Machine Learning Pipeline
+
+![HEADLINE AI Processing Pipeline](docs/pipeline_diagram.png)
 
 The system executes a 9-stage pipeline:
 
@@ -169,7 +187,11 @@ Classical bag-of-words models remove stopwords (*"the", "is", "of", "not"*) to s
 
 ---
 
-## 12. Results & Screenshots
+## 12. Results & Visualizations
+
+![ROUGE F1 Comparison Chart](docs/rouge_evaluation_chart.png)
+
+Full benchmark tables with real inputs, all five generated BART headline styles, `t5-small` comparative baselines, inference timings, and ROUGE-1 / ROUGE-2 / ROUGE-L scores are recorded in [`sample_data/sample_outputs.md`](sample_data/sample_outputs.md) and [`report/HEADLINE_AI_Project_Report.pdf`](report/HEADLINE_AI_Project_Report.pdf).
 
 When running live (`streamlit run app.py`), the application provides:
 - **Home Dashboard:** Project overview, 9-stage pipeline grid, and quick navigation.
